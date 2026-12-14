@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Transferable Flash USDT — an educational demonstration about USDT, blockchain networks, token verification, and crypto wallet safety.">
+  <meta property="og:title" content="Transferable Flash USDT | Blockchain Education">
+  <meta property="og:description" content="Learn how USDT, blockchain networks, wallets, and on-chain verification work. Educational demo only.">
+  <meta property="og:type" content="website">
+  <title>Transferable Flash USDT | Blockchain Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: #111a2b;
+      --panel-2: #0d1524;
+      --text: #edf3ff;
+      --muted: #a7b4ca;
+      --gold: #f5c75e;
+      --cyan: #53c8e8;
+      --line: rgba(255,255,255,.10);
+      --green: #52d6a0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(40,120,180,.18), transparent 32rem),
+        radial-gradient(circle at 90% 15%, rgba(245,199,94,.12), transparent 28rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,13,24,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: #17120a; background: linear-gradient(135deg, #ffe49a, #d89c29); font-weight: 900;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .hero { padding: 92px 0 76px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center; padding: 7px 13px;
+      border: 1px solid rgba(245,199,94,.28); border-radius: 999px;
+      color: var(--gold); background: rgba(245,199,94,.07); font-size: .78rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { max-width: 850px; margin: 22px auto 18px; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.06; letter-spacing: -.065em; }
+    .gradient { background: linear-gradient(90deg, #fff0bd, #f5c75e 45%, #62d6ec); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: transform .2s, opacity .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { color: #17120a; background: linear-gradient(135deg, #ffe49a, #d99e32); }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+    .notice {
+      max-width: 850px; margin: 35px auto 0; padding: 16px 18px; text-align: left;
+      border: 1px solid rgba(245,199,94,.28); border-radius: 14px;
+      background: rgba(245,199,94,.07); color: #f8e6b8; font-size: .92rem;
+    }
+    section { padding: 58px 0; }
+    .section-head { max-width: 680px; margin-bottom: 28px; }
+    .kicker { color: var(--cyan); font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    h2 { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.045em; line-height: 1.2; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      padding: 23px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    }
+    .card-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(83,200,232,.12); color: var(--cyan); font-size: 1.2rem; }
+    .card h3 { margin: 16px 0 7px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .network-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04); font-size: .9rem; }
+    .safety { border-color: rgba(82,214,160,.25); background: rgba(82,214,160,.055); }
+    .safety .card-icon { background: rgba(82,214,160,.12); color: var(--green); }
+    .contact-panel {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      padding: 30px; border: 1px solid rgba(245,199,94,.22); border-radius: 22px;
+      background: linear-gradient(120deg, rgba(245,199,94,.10), rgba(83,200,232,.07));
+    }
+    .contact-panel h2 { margin-top: 0; }
+    footer { padding: 30px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding: 70px 0 55px; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 42px 0; }
+      .contact-panel { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-mark">₮</span><span>TRANSFERABLE FLASH USDT</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#networks">Networks</a>
+        <a href="#safety">Safety</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Blockchain learning & demonstration</span>
+        <h1>Explore crypto transfers with <span class="gradient">clarity and confidence.</span></h1>
+        <p class="lead">
+          Learn how USDT, token standards, blockchain networks, and crypto wallets work.
+          This project provides educational information and demonstrations—not a source of real cryptocurrency.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Explore the project <span aria-hidden="true">→</span></a>
+          <a class="btn secondary" href="https://t.me/FlashDevMason" target="_blank" rel="noopener noreferrer">Contact on Telegram</a>
+          <a class="btn secondary" href="https://wa.me/13438221882" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+        <div class="notice">
+          <strong>Important:</strong> If You Need Flash USDT, Please Contact Us Telegram or WhatsApp 
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">About the project</span>
+          <h2>Understand what happens on-chain</h2>
+          <p>Use this page as a starting point for learning the basics of digital assets and responsible wallet use.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">₮</div>
+            <h3>What is USDT?</h3>
+            <p>USDT is a stablecoin issued by Tether. Genuine tokens are identified by their official contract address on each supported network.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⌁</div>
+            <h3>How transfers work</h3>
+            <p>Crypto transfers are recorded on a blockchain. A transaction hash and block explorer provide evidence of the on-chain transaction.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◎</div>
+            <h3>Wallet compatibility</h3>
+            <p>Wallet interfaces may support different networks and tokens. Seeing a token symbol or balance is not, by itself, proof of authenticity.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="networks">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Network basics</span>
+          <h2>Common blockchain networks</h2>
+          <p>USDT may be issued on multiple networks. Always select the same supported network at both ends of a transfer.</p>
+        </div>
+        <div class="network-list" aria-label="Networks covered">
+          <span class="chip">TRON · TRC20</span>
+          <span class="chip">Ethereum · ERC20</span>
+          <span class="chip">BNB Smart Chain · BEP20</span>
+          <span class="chip">Fantom / Sonic ecosystem</span>
+        </div>
+        <p class="muted">Network availability and token support vary by wallet and exchange. Check the provider's official documentation before sending funds.</p>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Protect your assets</span>
+          <h2>Verify before you trust</h2>
+          <p>Follow these checks before accepting or transferring any cryptocurrency.</p>
+        </div>
+        <div class="grid">
+          <article class="card safety">
+            <div class="card-icon">✓</div>
+            <h3>Check the contract</h3>
+            <p>Compare the token contract address with the issuer's official documentation. Do not rely on a token name or logo.</p>
+          </article>
+          <article class="card safety">
+            <div class="card-icon">⌕</div>
+            <h3>Use a block explorer</h3>
+            <p>Confirm the transaction hash, network, recipient address, confirmations, and token contract on the correct explorer.</p>
+          </article>
+          <article class="card safety">
+            <div class="card-icon">!</div>
+            <h3>Never share secrets</h3>
+            <p>Never share your recovery phrase or private keys. Do not pay a stranger to “activate,” “unlock,” or validate a displayed balance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <span class="kicker">Get in touch</span>
+            <h2>Questions about the educational project?</h2>
+            <p class="muted">Reach out for general information. Never send passwords, private keys, or wallet recovery phrases.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://t.me/FlashDevMason" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="btn secondary" href="https://wa.me/13438221882" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Transferable Flash USDT · Educational project</span>
+      <span>Not affiliated with Tether, Binance, or any wallet provider.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
